@@ -1,0 +1,2258 @@
+{
+  "organizations": [
+    {
+      "id": "org-fleuve",
+      "name": "Groupe Saveurs du Fleuve",
+      "createdAt": "2026-12-15T21:19:34.276Z"
+    },
+    {
+      "id": "org-kongo",
+      "name": "Maison Kongo",
+      "createdAt": "2026-12-17T13:19:34.276Z"
+    }
+  ],
+  "restaurants": [
+    {
+      "id": "rest-brazza",
+      "organizationId": "org-fleuve",
+      "name": "Le Brazza Grill",
+      "slug": "le-brazza-grill",
+      "city": "Brazzaville",
+      "address": "Avenue Félix Éboué, Centre-ville",
+      "phone": "+242 06 612 45 10",
+      "tagline": "Grillades au feu de bois & cuisine congolaise contemporaine",
+      "status": "active",
+      "invoicePrefix": "BRZ",
+      "invoiceSequence": 2,
+      "settings": {
+        "validationMode": "manual",
+        "sessionOpenMode": "auto_on_order",
+        "allowSharedCart": true,
+        "taxRateBps": 0,
+        "timezone": "Africa/Brazzaville",
+        "currency": "XAF",
+        "prepAlertMinutes": 15,
+        "serviceStartHour": 11,
+        "serviceEndHour": 23,
+        "consumeStockOn": "accepted",
+        "soundAlertsEnabled": true
+      },
+      "createdAt": "2026-12-16T03:59:34.276Z"
+    },
+    {
+      "id": "rest-poto",
+      "organizationId": "org-fleuve",
+      "name": "Terrazza Poto-Poto",
+      "slug": "terrazza-poto-poto",
+      "city": "Brazzaville",
+      "address": "Rue Mbochi, Poto-Poto",
+      "phone": "+242 05 533 19 88",
+      "tagline": "Terrasse urbaine, braises & cocktails maison",
+      "status": "active",
+      "invoicePrefix": "TPP",
+      "invoiceSequence": 1,
+      "settings": {
+        "validationMode": "auto",
+        "sessionOpenMode": "auto_on_order",
+        "allowSharedCart": true,
+        "taxRateBps": 0,
+        "timezone": "Africa/Brazzaville",
+        "currency": "XAF",
+        "prepAlertMinutes": 18,
+        "serviceStartHour": 12,
+        "serviceEndHour": 23,
+        "consumeStockOn": "accepted",
+        "soundAlertsEnabled": true
+      },
+      "createdAt": "2026-12-18T22:39:34.276Z"
+    },
+    {
+      "id": "rest-pnr",
+      "organizationId": "org-kongo",
+      "name": "Saveurs de Pointe-Noire",
+      "slug": "saveurs-pointe-noire",
+      "city": "Pointe-Noire",
+      "address": "Boulevard du Général de Gaulle, Côte Sauvage",
+      "phone": "+242 06 901 77 32",
+      "tagline": "Poissons de l’Atlantique & cuisine côtière",
+      "status": "pending",
+      "statusReason": "Validation des équipements cuisine en cours",
+      "invoicePrefix": "SPN",
+      "invoiceSequence": 0,
+      "settings": {
+        "validationMode": "manual",
+        "sessionOpenMode": "waiter_only",
+        "allowSharedCart": false,
+        "taxRateBps": 0,
+        "timezone": "Africa/Brazzaville",
+        "currency": "XAF",
+        "prepAlertMinutes": 20,
+        "serviceStartHour": 11,
+        "serviceEndHour": 22,
+        "consumeStockOn": "in_preparation",
+        "soundAlertsEnabled": true
+      },
+      "createdAt": "2026-12-23T02:39:34.276Z"
+    }
+  ],
+  "staff": [
+    {
+      "id": "st-super",
+      "organizationId": "platform",
+      "restaurantIds": [
+        "rest-brazza",
+        "rest-poto",
+        "rest-pnr"
+      ],
+      "name": "Chancel Ngoma",
+      "email": "super@talatable.cg",
+      "phone": "+242 06 500 00 01",
+      "passwordHash": "$2b$10$lqcofoS1x.pcRas46uQuWu2uHIkpBqJF0UUV5SxaXXJ0Ot6gBBwX6",
+      "role": "super_admin",
+      "permissions": [
+        "platform.manage",
+        "audit.read",
+        "reports.read",
+        "orders.read",
+        "tables.read",
+        "menu.read",
+        "stock.read",
+        "bills.read"
+      ],
+      "active": true,
+      "createdAt": "2026-12-15T21:19:34.276Z"
+    },
+    {
+      "id": "st-admin-brz",
+      "organizationId": "org-fleuve",
+      "restaurantIds": [
+        "rest-brazza"
+      ],
+      "name": "Mireille Moukala",
+      "email": "admin@brazzagrill.cg",
+      "phone": "+242 06 612 45 11",
+      "passwordHash": "$2b$10$lqcofoS1x.pcRas46uQuWu2uHIkpBqJF0UUV5SxaXXJ0Ot6gBBwX6",
+      "role": "restaurant_admin",
+      "permissions": [
+        "orders.read",
+        "orders.validate",
+        "orders.cancel",
+        "kitchen.read",
+        "kitchen.manage",
+        "menu.read",
+        "menu.write",
+        "menu.price",
+        "tables.read",
+        "tables.write",
+        "qr.manage",
+        "requests.manage",
+        "stock.read",
+        "stock.adjust",
+        "bills.read",
+        "payments.create",
+        "payments.refund",
+        "cash.close",
+        "reports.read",
+        "reports.export",
+        "staff.manage",
+        "settings.manage",
+        "audit.read"
+      ],
+      "active": true,
+      "createdAt": "2026-12-16T12:19:34.276Z"
+    },
+    {
+      "id": "st-waiter-brz",
+      "organizationId": "org-fleuve",
+      "restaurantIds": [
+        "rest-brazza"
+      ],
+      "name": "Patrick Makosso",
+      "email": "serveur@brazzagrill.cg",
+      "phone": "+242 06 612 45 12",
+      "passwordHash": "$2b$10$lqcofoS1x.pcRas46uQuWu2uHIkpBqJF0UUV5SxaXXJ0Ot6gBBwX6",
+      "role": "waiter",
+      "permissions": [
+        "orders.read",
+        "orders.create",
+        "orders.validate",
+        "tables.read",
+        "requests.manage",
+        "menu.read",
+        "bills.read"
+      ],
+      "active": true,
+      "createdAt": "2026-12-17T04:59:34.276Z"
+    },
+    {
+      "id": "st-kitchen-brz",
+      "organizationId": "org-fleuve",
+      "restaurantIds": [
+        "rest-brazza"
+      ],
+      "name": "Chef Junior Itoua",
+      "email": "cuisine@brazzagrill.cg",
+      "phone": "+242 06 612 45 13",
+      "passwordHash": "$2b$10$lqcofoS1x.pcRas46uQuWu2uHIkpBqJF0UUV5SxaXXJ0Ot6gBBwX6",
+      "role": "kitchen",
+      "permissions": [
+        "kitchen.read",
+        "kitchen.manage",
+        "orders.read",
+        "menu.read"
+      ],
+      "stationIds": [
+        "station-grill",
+        "station-hot",
+        "station-bar",
+        "station-dessert"
+      ],
+      "active": true,
+      "createdAt": "2026-12-17T04:59:34.276Z"
+    },
+    {
+      "id": "st-cashier-brz",
+      "organizationId": "org-fleuve",
+      "restaurantIds": [
+        "rest-brazza"
+      ],
+      "name": "Grace Mpassi",
+      "email": "caisse@brazzagrill.cg",
+      "phone": "+242 06 612 45 14",
+      "passwordHash": "$2b$10$lqcofoS1x.pcRas46uQuWu2uHIkpBqJF0UUV5SxaXXJ0Ot6gBBwX6",
+      "role": "cashier",
+      "permissions": [
+        "orders.read",
+        "bills.read",
+        "payments.create",
+        "payments.refund",
+        "cash.close",
+        "tables.read",
+        "reports.read"
+      ],
+      "active": true,
+      "createdAt": "2026-12-17T04:59:34.276Z"
+    },
+    {
+      "id": "st-admin-poto",
+      "organizationId": "org-fleuve",
+      "restaurantIds": [
+        "rest-poto"
+      ],
+      "name": "Éric Nzaba",
+      "email": "admin@terrazza.cg",
+      "phone": "+242 05 533 19 89",
+      "passwordHash": "$2b$10$lqcofoS1x.pcRas46uQuWu2uHIkpBqJF0UUV5SxaXXJ0Ot6gBBwX6",
+      "role": "restaurant_admin",
+      "permissions": [
+        "orders.read",
+        "orders.validate",
+        "orders.cancel",
+        "kitchen.read",
+        "kitchen.manage",
+        "menu.read",
+        "menu.write",
+        "menu.price",
+        "tables.read",
+        "tables.write",
+        "qr.manage",
+        "requests.manage",
+        "stock.read",
+        "stock.adjust",
+        "bills.read",
+        "payments.create",
+        "payments.refund",
+        "cash.close",
+        "reports.read",
+        "reports.export",
+        "staff.manage",
+        "settings.manage",
+        "audit.read"
+      ],
+      "active": true,
+      "createdAt": "2026-12-19T06:59:34.276Z"
+    },
+    {
+      "id": "st-admin-pnr",
+      "organizationId": "org-kongo",
+      "restaurantIds": [
+        "rest-pnr"
+      ],
+      "name": "Nadine Samba",
+      "email": "admin@pointenoire.cg",
+      "phone": "+242 06 901 77 33",
+      "passwordHash": "$2b$10$lqcofoS1x.pcRas46uQuWu2uHIkpBqJF0UUV5SxaXXJ0Ot6gBBwX6",
+      "role": "owner",
+      "permissions": [
+        "orders.read",
+        "orders.validate",
+        "orders.cancel",
+        "kitchen.read",
+        "menu.read",
+        "menu.write",
+        "menu.price",
+        "tables.read",
+        "tables.write",
+        "qr.manage",
+        "requests.manage",
+        "stock.read",
+        "stock.adjust",
+        "bills.read",
+        "payments.create",
+        "payments.refund",
+        "cash.close",
+        "reports.read",
+        "reports.export",
+        "staff.manage",
+        "settings.manage",
+        "audit.read"
+      ],
+      "active": true,
+      "createdAt": "2026-12-23T05:59:34.276Z"
+    }
+  ],
+  "zones": [
+    {
+      "id": "zone-salle",
+      "restaurantId": "rest-brazza",
+      "name": "Salle principale",
+      "sortOrder": 1
+    },
+    {
+      "id": "zone-terrasse",
+      "restaurantId": "rest-brazza",
+      "name": "Terrasse du fleuve",
+      "sortOrder": 2
+    },
+    {
+      "id": "zone-etage",
+      "restaurantId": "rest-brazza",
+      "name": "Salon étage",
+      "sortOrder": 3
+    },
+    {
+      "id": "zone-poto-1",
+      "restaurantId": "rest-poto",
+      "name": "Terrasse centrale",
+      "sortOrder": 1
+    },
+    {
+      "id": "zone-pnr-1",
+      "restaurantId": "rest-pnr",
+      "name": "Vue océan",
+      "sortOrder": 1
+    }
+  ],
+  "tables": [
+    {
+      "id": "tbl-1",
+      "restaurantId": "rest-brazza",
+      "zoneId": "zone-salle",
+      "label": "T1",
+      "capacity": 2,
+      "status": "available",
+      "assignedWaiterId": "st-waiter-brz",
+      "activeQrId": "qr-brz-t1"
+    },
+    {
+      "id": "tbl-2",
+      "restaurantId": "rest-brazza",
+      "zoneId": "zone-salle",
+      "label": "T2",
+      "capacity": 4,
+      "status": "occupied",
+      "assignedWaiterId": "st-waiter-brz",
+      "activeQrId": "qr-brz-t2"
+    },
+    {
+      "id": "tbl-4",
+      "restaurantId": "rest-brazza",
+      "zoneId": "zone-salle",
+      "label": "T4",
+      "capacity": 4,
+      "status": "occupied",
+      "assignedWaiterId": "st-waiter-brz",
+      "activeQrId": "qr-brz-t4"
+    },
+    {
+      "id": "tbl-6",
+      "restaurantId": "rest-brazza",
+      "zoneId": "zone-terrasse",
+      "label": "TR-6",
+      "capacity": 6,
+      "status": "occupied",
+      "assignedWaiterId": "st-waiter-brz",
+      "activeQrId": "qr-brz-t6"
+    },
+    {
+      "id": "tbl-7",
+      "restaurantId": "rest-brazza",
+      "zoneId": "zone-terrasse",
+      "label": "TR-7",
+      "capacity": 4,
+      "status": "to_clean",
+      "assignedWaiterId": "st-waiter-brz",
+      "activeQrId": "qr-brz-t7"
+    },
+    {
+      "id": "tbl-9",
+      "restaurantId": "rest-brazza",
+      "zoneId": "zone-etage",
+      "label": "VIP-9",
+      "capacity": 8,
+      "status": "available",
+      "activeQrId": "qr-brz-t9"
+    },
+    {
+      "id": "tbl-poto-1",
+      "restaurantId": "rest-poto",
+      "zoneId": "zone-poto-1",
+      "label": "P1",
+      "capacity": 4,
+      "status": "occupied",
+      "activeQrId": "qr-poto-1"
+    },
+    {
+      "id": "tbl-pnr-1",
+      "restaurantId": "rest-pnr",
+      "zoneId": "zone-pnr-1",
+      "label": "M1",
+      "capacity": 4,
+      "status": "available",
+      "activeQrId": "qr-pnr-1"
+    }
+  ],
+  "qrCodes": [
+    {
+      "id": "qr-brz-t1",
+      "restaurantId": "rest-brazza",
+      "tableId": "tbl-1",
+      "token": "qr_brz_t1_8f92c1e4a7b3",
+      "active": true,
+      "createdAt": "2026-12-18T22:39:34.276Z"
+    },
+    {
+      "id": "qr-brz-t2",
+      "restaurantId": "rest-brazza",
+      "tableId": "tbl-2",
+      "token": "qr_brz_t2_4a19d8b2c6f0",
+      "active": true,
+      "createdAt": "2026-12-18T22:39:34.276Z"
+    },
+    {
+      "id": "qr-brz-t4",
+      "restaurantId": "rest-brazza",
+      "tableId": "tbl-4",
+      "token": "qr_brz_t4_7c2e9f1a5d84",
+      "active": true,
+      "createdAt": "2026-12-18T22:39:34.276Z"
+    },
+    {
+      "id": "qr-brz-t6",
+      "restaurantId": "rest-brazza",
+      "tableId": "tbl-6",
+      "token": "qr_brz_t6_9d3b6a4e2f71",
+      "active": true,
+      "createdAt": "2026-12-18T22:39:34.276Z"
+    },
+    {
+      "id": "qr-brz-t7",
+      "restaurantId": "rest-brazza",
+      "tableId": "tbl-7",
+      "token": "qr_brz_t7_1e5f8c3d9a22",
+      "active": true,
+      "createdAt": "2026-12-18T22:39:34.276Z"
+    },
+    {
+      "id": "qr-brz-t9",
+      "restaurantId": "rest-brazza",
+      "tableId": "tbl-9",
+      "token": "qr_brz_t9_5b7a2e9c4d18",
+      "active": true,
+      "createdAt": "2026-12-18T22:39:34.276Z"
+    },
+    {
+      "id": "qr-poto-1",
+      "restaurantId": "rest-poto",
+      "tableId": "tbl-poto-1",
+      "token": "qr_poto_p1_6c8d1f3a9e42",
+      "active": true,
+      "createdAt": "2026-12-20T07:59:34.276Z"
+    },
+    {
+      "id": "qr-pnr-1",
+      "restaurantId": "rest-pnr",
+      "tableId": "tbl-pnr-1",
+      "token": "qr_pnr_m1_3a7e5c2b8d91",
+      "active": true,
+      "createdAt": "2026-12-23T19:19:34.276Z"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "sess-t4-live",
+      "restaurantId": "rest-brazza",
+      "tableId": "tbl-4",
+      "status": "open",
+      "guestCount": 3,
+      "openedBy": "QR invité",
+      "openedAt": "2026-12-25T20:51:34.276Z"
+    },
+    {
+      "id": "sess-t2-live",
+      "restaurantId": "rest-brazza",
+      "tableId": "tbl-2",
+      "status": "open",
+      "guestCount": 2,
+      "openedBy": "Patrick Makosso",
+      "openedAt": "2026-12-25T21:00:34.276Z"
+    },
+    {
+      "id": "sess-t6-live",
+      "restaurantId": "rest-brazza",
+      "tableId": "tbl-6",
+      "status": "open",
+      "guestCount": 5,
+      "openedBy": "QR invité",
+      "openedAt": "2026-12-25T20:37:34.276Z"
+    },
+    {
+      "id": "sess-t1-closed",
+      "restaurantId": "rest-brazza",
+      "tableId": "tbl-1",
+      "status": "closed",
+      "guestCount": 2,
+      "openedBy": "Patrick Makosso",
+      "openedAt": "2026-12-25T18:39:34.276Z",
+      "closedAt": "2026-12-25T19:44:34.276Z",
+      "closedBy": "Grace Mpassi",
+      "closeReason": "Addition soldée intégralement"
+    },
+    {
+      "id": "sess-poto-1",
+      "restaurantId": "rest-poto",
+      "tableId": "tbl-poto-1",
+      "status": "open",
+      "guestCount": 2,
+      "openedBy": "QR invité",
+      "openedAt": "2026-12-25T20:54:34.276Z"
+    }
+  ],
+  "stations": [
+    {
+      "id": "station-grill",
+      "restaurantId": "rest-brazza",
+      "name": "Grill & Braise",
+      "code": "GRL",
+      "sortOrder": 1
+    },
+    {
+      "id": "station-hot",
+      "restaurantId": "rest-brazza",
+      "name": "Cuisine chaude",
+      "code": "CHD",
+      "sortOrder": 2
+    },
+    {
+      "id": "station-bar",
+      "restaurantId": "rest-brazza",
+      "name": "Bar & Boissons",
+      "code": "BAR",
+      "sortOrder": 3
+    },
+    {
+      "id": "station-dessert",
+      "restaurantId": "rest-brazza",
+      "name": "Desserts",
+      "code": "DST",
+      "sortOrder": 4
+    },
+    {
+      "id": "station-poto-1",
+      "restaurantId": "rest-poto",
+      "name": "Cuisine principale",
+      "code": "MAIN",
+      "sortOrder": 1
+    }
+  ],
+  "categories": [
+    {
+      "id": "cat-grill",
+      "restaurantId": "rest-brazza",
+      "name": "Grillades",
+      "slug": "grillades",
+      "iconKey": "flame",
+      "thumbnailUrl": "/src/assets/images/dish_brochettes_soya_1798107590140.jpg",
+      "sortOrder": 1,
+      "active": true
+    },
+    {
+      "id": "cat-fish",
+      "restaurantId": "rest-brazza",
+      "name": "Poissons",
+      "slug": "poissons",
+      "iconKey": "fish",
+      "thumbnailUrl": "/src/assets/images/dish_capitaine_braise_1798107589831.jpg",
+      "sortOrder": 2,
+      "active": true
+    },
+    {
+      "id": "cat-plats",
+      "restaurantId": "rest-brazza",
+      "name": "Plats du chef",
+      "slug": "plats",
+      "iconKey": "utensils",
+      "thumbnailUrl": "/src/assets/images/dish_poulet_moambe_1798107590228.jpg",
+      "sortOrder": 3,
+      "active": true
+    },
+    {
+      "id": "cat-drinks",
+      "restaurantId": "rest-brazza",
+      "name": "Boissons",
+      "slug": "boissons",
+      "iconKey": "cup",
+      "thumbnailUrl": "/src/assets/images/dish_bissap_cocktail_1798107589398.jpg",
+      "sortOrder": 4,
+      "active": true
+    },
+    {
+      "id": "cat-desserts",
+      "restaurantId": "rest-brazza",
+      "name": "Desserts",
+      "slug": "desserts",
+      "iconKey": "cake",
+      "sortOrder": 5,
+      "active": true
+    },
+    {
+      "id": "cat-poto-1",
+      "restaurantId": "rest-poto",
+      "name": "Carte Terrazza",
+      "slug": "carte-terrazza",
+      "iconKey": "flame",
+      "thumbnailUrl": "/src/assets/images/hero_grill_platter_1798107586206.jpg",
+      "sortOrder": 1,
+      "active": true
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "ing-poulet",
+      "restaurantId": "rest-brazza",
+      "name": "Poulet fermier",
+      "unit": "kg",
+      "physicalQty": 14,
+      "reservedQty": 0.7,
+      "lowStockThreshold": 4,
+      "updatedAt": "2026-12-25T19:19:34.276Z"
+    },
+    {
+      "id": "ing-capitaine",
+      "restaurantId": "rest-brazza",
+      "name": "Filet de capitaine",
+      "unit": "kg",
+      "physicalQty": 8.5,
+      "reservedQty": 0.35,
+      "lowStockThreshold": 2.5,
+      "updatedAt": "2026-12-25T19:19:34.276Z"
+    },
+    {
+      "id": "ing-boeuf",
+      "restaurantId": "rest-brazza",
+      "name": "Faux-filet de bœuf",
+      "unit": "kg",
+      "physicalQty": 6.2,
+      "reservedQty": 0.6,
+      "lowStockThreshold": 2,
+      "updatedAt": "2026-12-25T19:19:34.276Z"
+    },
+    {
+      "id": "ing-plantain",
+      "restaurantId": "rest-brazza",
+      "name": "Bananes plantains",
+      "unit": "kg",
+      "physicalQty": 9,
+      "reservedQty": 0.4,
+      "lowStockThreshold": 3,
+      "updatedAt": "2026-12-25T19:19:34.276Z"
+    },
+    {
+      "id": "ing-moambe",
+      "restaurantId": "rest-brazza",
+      "name": "Noix de palme (Moambe)",
+      "unit": "L",
+      "physicalQty": 3.2,
+      "reservedQty": 0.2,
+      "lowStockThreshold": 2,
+      "updatedAt": "2026-12-25T19:19:34.276Z"
+    },
+    {
+      "id": "ing-hibiscus",
+      "restaurantId": "rest-brazza",
+      "name": "Fleurs de bissap",
+      "unit": "kg",
+      "physicalQty": 1.1,
+      "reservedQty": 0,
+      "lowStockThreshold": 1.5,
+      "updatedAt": "2026-12-25T19:19:34.276Z"
+    },
+    {
+      "id": "ing-riz",
+      "restaurantId": "rest-brazza",
+      "name": "Riz parfumé",
+      "unit": "kg",
+      "physicalQty": 22,
+      "reservedQty": 0.4,
+      "lowStockThreshold": 5,
+      "updatedAt": "2026-12-25T19:19:34.276Z"
+    }
+  ],
+  "menuItems": [
+    {
+      "id": "item-poulet-braise",
+      "restaurantId": "rest-brazza",
+      "categoryId": "cat-grill",
+      "stationId": "station-grill",
+      "name": "Poulet Braisé aux Herbes",
+      "description": "Filet de poulet mariné au gingembre, romarin et citron vert, grillé lentement au charbon avec tomates cerises rôties.",
+      "priceXaf": 6500,
+      "prepTimeMin": 15,
+      "prepTimeMax": 20,
+      "calories": 480,
+      "imageUrl": "/src/assets/images/dish_poulet_braise_1798107588223.jpg",
+      "availability": "available",
+      "allergens": [],
+      "featured": true,
+      "pairedItemIds": [
+        "item-bissap",
+        "item-brochettes",
+        "item-alloco-side"
+      ],
+      "optionGroups": [
+        {
+          "id": "og-portion-pb",
+          "name": "Portion",
+          "required": true,
+          "minSelect": 1,
+          "maxSelect": 1,
+          "options": [
+            {
+              "id": "opt-demi",
+              "label": "Demi-portion",
+              "priceDeltaXaf": 0,
+              "available": true
+            },
+            {
+              "id": "opt-classique",
+              "label": "Classique",
+              "priceDeltaXaf": 1000,
+              "available": true
+            },
+            {
+              "id": "opt-xl",
+              "label": "Généreuse XL",
+              "priceDeltaXaf": 2500,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "og-side-pb",
+          "name": "Accompagnement",
+          "required": true,
+          "minSelect": 1,
+          "maxSelect": 1,
+          "options": [
+            {
+              "id": "opt-alloco",
+              "label": "Alloco dorés",
+              "priceDeltaXaf": 0,
+              "available": true
+            },
+            {
+              "id": "opt-chikwangue",
+              "label": "Chikwangue",
+              "priceDeltaXaf": 500,
+              "available": true
+            },
+            {
+              "id": "opt-riz",
+              "label": "Riz pilaf",
+              "priceDeltaXaf": 500,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "og-spice-pb",
+          "name": "Niveau de piment",
+          "required": false,
+          "minSelect": 0,
+          "maxSelect": 1,
+          "options": [
+            {
+              "id": "opt-doux",
+              "label": "Doux",
+              "priceDeltaXaf": 0,
+              "available": true
+            },
+            {
+              "id": "opt-moyen",
+              "label": "Relevé",
+              "priceDeltaXaf": 0,
+              "available": true
+            },
+            {
+              "id": "opt-fort",
+              "label": "Piment fort",
+              "priceDeltaXaf": 300,
+              "available": true
+            }
+          ]
+        }
+      ],
+      "trackFinishedStock": true,
+      "finishedStockPhysical": 18,
+      "finishedStockReserved": 2,
+      "lowStockThreshold": 4,
+      "recipe": [
+        {
+          "ingredientId": "ing-poulet",
+          "quantity": 350,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "ing-plantain",
+          "quantity": 150,
+          "unit": "g"
+        }
+      ],
+      "sortOrder": 1
+    },
+    {
+      "id": "item-capitaine",
+      "restaurantId": "rest-brazza",
+      "categoryId": "cat-fish",
+      "stationId": "station-grill",
+      "name": "Capitaine Braisé du Fleuve",
+      "description": "Filet de capitaine frais à la peau croustillante, beurre d’ail léger, tomates cerises grillées et quartier de citron vert.",
+      "priceXaf": 9500,
+      "prepTimeMin": 20,
+      "prepTimeMax": 25,
+      "calories": 410,
+      "imageUrl": "/src/assets/images/dish_capitaine_braise_1798107589831.jpg",
+      "availability": "available",
+      "allergens": [
+        "Poisson"
+      ],
+      "featured": true,
+      "pairedItemIds": [
+        "item-bissap",
+        "item-salade-avocat"
+      ],
+      "optionGroups": [
+        {
+          "id": "og-side-cap",
+          "name": "Accompagnement",
+          "required": true,
+          "minSelect": 1,
+          "maxSelect": 1,
+          "options": [
+            {
+              "id": "opt-cap-alloco",
+              "label": "Alloco",
+              "priceDeltaXaf": 0,
+              "available": true
+            },
+            {
+              "id": "opt-cap-frites",
+              "label": "Frites d’igname",
+              "priceDeltaXaf": 1000,
+              "available": true
+            },
+            {
+              "id": "opt-cap-legumes",
+              "label": "Légumes grillés",
+              "priceDeltaXaf": 500,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "og-extra-cap",
+          "name": "Suppléments",
+          "required": false,
+          "minSelect": 0,
+          "maxSelect": 2,
+          "options": [
+            {
+              "id": "opt-cap-sauce",
+              "label": "Sauce verte maison",
+              "priceDeltaXaf": 700,
+              "available": true
+            },
+            {
+              "id": "opt-cap-piment",
+              "label": "Piment pili-pili",
+              "priceDeltaXaf": 300,
+              "available": true
+            }
+          ]
+        }
+      ],
+      "trackFinishedStock": true,
+      "finishedStockPhysical": 9,
+      "finishedStockReserved": 1,
+      "lowStockThreshold": 3,
+      "recipe": [
+        {
+          "ingredientId": "ing-capitaine",
+          "quantity": 350,
+          "unit": "g"
+        }
+      ],
+      "sortOrder": 2
+    },
+    {
+      "id": "item-brochettes",
+      "restaurantId": "rest-brazza",
+      "categoryId": "cat-grill",
+      "stationId": "station-grill",
+      "name": "Brochettes Soya & Alloco",
+      "description": "Brochettes de faux-filet épicées au poivre sauvage, oignons rouges, servies avec plantains dorés et sauce verte aux herbes.",
+      "priceXaf": 7500,
+      "prepTimeMin": 14,
+      "prepTimeMax": 18,
+      "calories": 560,
+      "imageUrl": "/src/assets/images/dish_brochettes_soya_1798107590140.jpg",
+      "availability": "available",
+      "allergens": [
+        "Arachides"
+      ],
+      "featured": true,
+      "pairedItemIds": [
+        "item-bissap",
+        "item-poulet-braise"
+      ],
+      "optionGroups": [
+        {
+          "id": "og-cook-br",
+          "name": "Cuisson du bœuf",
+          "required": true,
+          "minSelect": 1,
+          "maxSelect": 1,
+          "options": [
+            {
+              "id": "opt-saignant",
+              "label": "Saignant",
+              "priceDeltaXaf": 0,
+              "available": true
+            },
+            {
+              "id": "opt-apoint",
+              "label": "À point",
+              "priceDeltaXaf": 0,
+              "available": true
+            },
+            {
+              "id": "opt-biencuit",
+              "label": "Bien cuit",
+              "priceDeltaXaf": 0,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "og-extra-br",
+          "name": "Suppléments",
+          "required": false,
+          "minSelect": 0,
+          "maxSelect": 2,
+          "options": [
+            {
+              "id": "opt-extra-brochette",
+              "label": "+1 brochette",
+              "priceDeltaXaf": 2000,
+              "available": true
+            },
+            {
+              "id": "opt-extra-alloco",
+              "label": "Alloco extra",
+              "priceDeltaXaf": 1000,
+              "available": true
+            }
+          ]
+        }
+      ],
+      "trackFinishedStock": true,
+      "finishedStockPhysical": 14,
+      "finishedStockReserved": 2,
+      "lowStockThreshold": 4,
+      "recipe": [
+        {
+          "ingredientId": "ing-boeuf",
+          "quantity": 300,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "ing-plantain",
+          "quantity": 180,
+          "unit": "g"
+        }
+      ],
+      "sortOrder": 3
+    },
+    {
+      "id": "item-moambe",
+      "restaurantId": "rest-brazza",
+      "categoryId": "cat-plats",
+      "stationId": "station-hot",
+      "name": "Poulet Moambe Royal",
+      "description": "Recette signature mijotée à la crème de noix de palme artisanale, herbes fraîches et riz basmati parfumé.",
+      "priceXaf": 8500,
+      "prepTimeMin": 18,
+      "prepTimeMax": 24,
+      "calories": 640,
+      "imageUrl": "/src/assets/images/dish_poulet_moambe_1798107590228.jpg",
+      "availability": "available",
+      "allergens": [
+        "Arachides"
+      ],
+      "featured": true,
+      "pairedItemIds": [
+        "item-bissap",
+        "item-mangue-sorbet"
+      ],
+      "optionGroups": [
+        {
+          "id": "og-side-moambe",
+          "name": "Accompagnement",
+          "required": true,
+          "minSelect": 1,
+          "maxSelect": 1,
+          "options": [
+            {
+              "id": "opt-m-riz",
+              "label": "Riz parfumé",
+              "priceDeltaXaf": 0,
+              "available": true
+            },
+            {
+              "id": "opt-m-chik",
+              "label": "Chikwangue",
+              "priceDeltaXaf": 500,
+              "available": true
+            },
+            {
+              "id": "opt-m-fufu",
+              "label": "Foufou maison",
+              "priceDeltaXaf": 500,
+              "available": true
+            }
+          ]
+        }
+      ],
+      "trackFinishedStock": true,
+      "finishedStockPhysical": 10,
+      "finishedStockReserved": 1,
+      "lowStockThreshold": 3,
+      "recipe": [
+        {
+          "ingredientId": "ing-poulet",
+          "quantity": 350,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "ing-moambe",
+          "quantity": 200,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "ing-riz",
+          "quantity": 200,
+          "unit": "g"
+        }
+      ],
+      "sortOrder": 4
+    },
+    {
+      "id": "item-plateau",
+      "restaurantId": "rest-brazza",
+      "categoryId": "cat-grill",
+      "stationId": "station-grill",
+      "name": "Grand Plateau du Fleuve (2–3 pers.)",
+      "description": "Assortiment de brochettes glacées, plantains caramélisés, tomates cerises au romarin et sauce pimentée artisanale.",
+      "priceXaf": 22000,
+      "prepTimeMin": 22,
+      "prepTimeMax": 30,
+      "calories": 1450,
+      "imageUrl": "/src/assets/images/hero_grill_platter_1798107586206.jpg",
+      "availability": "available",
+      "allergens": [],
+      "featured": true,
+      "pairedItemIds": [
+        "item-bissap",
+        "item-gingembre"
+      ],
+      "optionGroups": [
+        {
+          "id": "og-sauce-plat",
+          "name": "Sauces (max 2)",
+          "required": true,
+          "minSelect": 1,
+          "maxSelect": 2,
+          "options": [
+            {
+              "id": "opt-p-verte",
+              "label": "Sauce verte herbes",
+              "priceDeltaXaf": 0,
+              "available": true
+            },
+            {
+              "id": "opt-p-piment",
+              "label": "Piment doux fumé",
+              "priceDeltaXaf": 0,
+              "available": true
+            },
+            {
+              "id": "opt-p-poivre",
+              "label": "Poivre de Penja",
+              "priceDeltaXaf": 1000,
+              "available": true
+            }
+          ]
+        }
+      ],
+      "trackFinishedStock": true,
+      "finishedStockPhysical": 4,
+      "finishedStockReserved": 0,
+      "lowStockThreshold": 2,
+      "recipe": [
+        {
+          "ingredientId": "ing-poulet",
+          "quantity": 400,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "ing-boeuf",
+          "quantity": 350,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "ing-plantain",
+          "quantity": 300,
+          "unit": "g"
+        }
+      ],
+      "sortOrder": 5
+    },
+    {
+      "id": "item-bissap",
+      "restaurantId": "rest-brazza",
+      "categoryId": "cat-drinks",
+      "stationId": "station-bar",
+      "name": "Bissap Gingembre Glacé",
+      "description": "Infusion artisanale de fleurs d’hibiscus, gingembre frais pressé, menthe du jardin et tranche de citron séché.",
+      "priceXaf": 2500,
+      "prepTimeMin": 3,
+      "prepTimeMax": 5,
+      "calories": 95,
+      "imageUrl": "/src/assets/images/dish_bissap_cocktail_1798107589398.jpg",
+      "availability": "available",
+      "allergens": [],
+      "featured": false,
+      "pairedItemIds": [
+        "item-brochettes",
+        "item-poulet-braise"
+      ],
+      "optionGroups": [
+        {
+          "id": "og-size-bissap",
+          "name": "Format",
+          "required": true,
+          "minSelect": 1,
+          "maxSelect": 1,
+          "options": [
+            {
+              "id": "opt-verre",
+              "label": "Verre 33 cl",
+              "priceDeltaXaf": 0,
+              "available": true
+            },
+            {
+              "id": "opt-carafe",
+              "label": "Carafe 1 L",
+              "priceDeltaXaf": 3500,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "og-sugar",
+          "name": "Sucre",
+          "required": false,
+          "minSelect": 0,
+          "maxSelect": 1,
+          "options": [
+            {
+              "id": "opt-sans-sucre",
+              "label": "Sans sucre",
+              "priceDeltaXaf": 0,
+              "available": true
+            },
+            {
+              "id": "opt-peu-sucre",
+              "label": "Peu sucré",
+              "priceDeltaXaf": 0,
+              "available": true
+            }
+          ]
+        }
+      ],
+      "trackFinishedStock": false,
+      "finishedStockPhysical": 40,
+      "finishedStockReserved": 0,
+      "lowStockThreshold": 5,
+      "recipe": [
+        {
+          "ingredientId": "ing-hibiscus",
+          "quantity": 30,
+          "unit": "g"
+        }
+      ],
+      "sortOrder": 6
+    },
+    {
+      "id": "item-gingembre",
+      "restaurantId": "rest-brazza",
+      "categoryId": "cat-drinks",
+      "stationId": "station-bar",
+      "name": "Gnamakoudji Citron Menthe",
+      "description": "Jus de gingembre frais maison pressé à froid, adouci à l’ananas mûr et citron vert.",
+      "priceXaf": 2500,
+      "prepTimeMin": 3,
+      "prepTimeMax": 5,
+      "calories": 110,
+      "availability": "available",
+      "allergens": [],
+      "featured": false,
+      "pairedItemIds": [
+        "item-plateau"
+      ],
+      "optionGroups": [],
+      "trackFinishedStock": false,
+      "finishedStockPhysical": 30,
+      "finishedStockReserved": 0,
+      "lowStockThreshold": 5,
+      "recipe": [],
+      "sortOrder": 7
+    },
+    {
+      "id": "item-alloco-side",
+      "restaurantId": "rest-brazza",
+      "categoryId": "cat-plats",
+      "stationId": "station-hot",
+      "name": "Alloco Croustillants",
+      "description": "Portion généreuse de bananes plantains mûres frites à l’huile légère, accompagnée d’un condiment oignon-piment.",
+      "priceXaf": 2000,
+      "prepTimeMin": 8,
+      "prepTimeMax": 12,
+      "calories": 320,
+      "availability": "available",
+      "allergens": [],
+      "featured": false,
+      "pairedItemIds": [
+        "item-bissap"
+      ],
+      "optionGroups": [],
+      "trackFinishedStock": false,
+      "finishedStockPhysical": 25,
+      "finishedStockReserved": 0,
+      "lowStockThreshold": 4,
+      "recipe": [
+        {
+          "ingredientId": "ing-plantain",
+          "quantity": 250,
+          "unit": "g"
+        }
+      ],
+      "sortOrder": 8
+    },
+    {
+      "id": "item-salade-avocat",
+      "restaurantId": "rest-brazza",
+      "categoryId": "cat-plats",
+      "stationId": "station-hot",
+      "name": "Salade Avocat & Mangue",
+      "description": "Avocat fondant, dés de mangue locale, tomates cerises, oignons rouges et vinaigrette passion.",
+      "priceXaf": 4000,
+      "prepTimeMin": 7,
+      "prepTimeMax": 10,
+      "calories": 240,
+      "availability": "available",
+      "allergens": [],
+      "featured": false,
+      "pairedItemIds": [
+        "item-capitaine"
+      ],
+      "optionGroups": [],
+      "trackFinishedStock": false,
+      "finishedStockPhysical": 15,
+      "finishedStockReserved": 0,
+      "lowStockThreshold": 3,
+      "recipe": [],
+      "sortOrder": 9
+    },
+    {
+      "id": "item-mangue-sorbet",
+      "restaurantId": "rest-brazza",
+      "categoryId": "cat-desserts",
+      "stationId": "station-dessert",
+      "name": "Sorbet Mangue & Passion",
+      "description": "Deux boules de sorbet artisanal aux fruits tropicaux de saison, zeste de citron vert.",
+      "priceXaf": 3000,
+      "prepTimeMin": 4,
+      "prepTimeMax": 6,
+      "calories": 180,
+      "availability": "available",
+      "allergens": [],
+      "featured": false,
+      "pairedItemIds": [
+        "item-bissap"
+      ],
+      "optionGroups": [],
+      "trackFinishedStock": true,
+      "finishedStockPhysical": 1,
+      "finishedStockReserved": 0,
+      "lowStockThreshold": 3,
+      "recipe": [],
+      "sortOrder": 10
+    },
+    {
+      "id": "item-saka-saka",
+      "restaurantId": "rest-brazza",
+      "categoryId": "cat-plats",
+      "stationId": "station-hot",
+      "name": "Saka-Saka au Poisson Fumé",
+      "description": "Feuilles de manioc pilées mijotées longuement au poisson fumé et huile de palme.",
+      "priceXaf": 7000,
+      "prepTimeMin": 15,
+      "prepTimeMax": 20,
+      "calories": 510,
+      "availability": "out_of_stock",
+      "allergens": [
+        "Poisson",
+        "Arachides"
+      ],
+      "featured": false,
+      "pairedItemIds": [],
+      "optionGroups": [],
+      "trackFinishedStock": true,
+      "finishedStockPhysical": 0,
+      "finishedStockReserved": 0,
+      "lowStockThreshold": 2,
+      "recipe": [],
+      "sortOrder": 11
+    },
+    {
+      "id": "item-poto-grill",
+      "restaurantId": "rest-poto",
+      "categoryId": "cat-poto-1",
+      "stationId": "station-poto-1",
+      "name": "Côtes de Porc Laquées Terrazza",
+      "description": "Spécialité exclusive de Terrazza Poto-Poto (isolée de Le Brazza Grill).",
+      "priceXaf": 9000,
+      "prepTimeMin": 20,
+      "prepTimeMax": 25,
+      "imageUrl": "/src/assets/images/hero_grill_platter_1798107586206.jpg",
+      "availability": "available",
+      "allergens": [],
+      "featured": true,
+      "pairedItemIds": [],
+      "optionGroups": [],
+      "trackFinishedStock": false,
+      "finishedStockPhysical": 15,
+      "finishedStockReserved": 0,
+      "lowStockThreshold": 3,
+      "recipe": [],
+      "sortOrder": 1
+    }
+  ],
+  "sharedCarts": [],
+  "orders": [
+    {
+      "id": "ord-seed-1",
+      "orderNumber": "CMD-0001",
+      "restaurantId": "rest-brazza",
+      "tableId": "tbl-1",
+      "tableLabel": "T1",
+      "tableSessionId": "sess-t1-closed",
+      "source": "individual",
+      "guestTokenId": "seed-guest-1",
+      "idempotencyKey": "idem-seed-1",
+      "status": "served",
+      "items": [
+        {
+          "id": "oi-s1",
+          "itemId": "item-capitaine",
+          "name": "Capitaine Braisé du Fleuve",
+          "stationId": "station-grill",
+          "unitPriceXaf": 9500,
+          "optionsTotalXaf": 500,
+          "quantity": 1,
+          "lineTotalXaf": 10000,
+          "selectedOptions": [
+            {
+              "groupId": "og-side-cap",
+              "groupName": "Accompagnement",
+              "optionId": "opt-cap-legumes",
+              "optionLabel": "Légumes grillés",
+              "priceDeltaXaf": 500
+            }
+          ],
+          "note": "",
+          "allergens": [
+            "Poisson"
+          ]
+        },
+        {
+          "id": "oi-s2",
+          "itemId": "item-bissap",
+          "name": "Bissap Gingembre Glacé",
+          "stationId": "station-bar",
+          "unitPriceXaf": 2500,
+          "optionsTotalXaf": 0,
+          "quantity": 2,
+          "lineTotalXaf": 5000,
+          "selectedOptions": [],
+          "note": "",
+          "allergens": []
+        }
+      ],
+      "subtotalXaf": 15000,
+      "totalXaf": 15000,
+      "createdAt": "2026-12-25T18:44:34.276Z",
+      "updatedAt": "2026-12-25T19:29:34.276Z",
+      "history": [
+        {
+          "from": null,
+          "to": "accepted",
+          "actor": "Patrick Makosso",
+          "at": "2026-12-25T18:45:34.276Z"
+        },
+        {
+          "from": "accepted",
+          "to": "served",
+          "actor": "Patrick Makosso",
+          "at": "2026-12-25T19:14:34.276Z"
+        }
+      ]
+    },
+    {
+      "id": "ord-seed-2",
+      "orderNumber": "CMD-0002",
+      "restaurantId": "rest-brazza",
+      "tableId": "tbl-6",
+      "tableLabel": "TR-6",
+      "tableSessionId": "sess-t6-live",
+      "source": "shared",
+      "guestTokenId": "seed-guest-2",
+      "idempotencyKey": "idem-seed-2",
+      "status": "in_preparation",
+      "items": [
+        {
+          "id": "oi-s3",
+          "itemId": "item-plateau",
+          "name": "Grand Plateau du Fleuve (2–3 pers.)",
+          "stationId": "station-grill",
+          "unitPriceXaf": 22000,
+          "optionsTotalXaf": 0,
+          "quantity": 1,
+          "lineTotalXaf": 22000,
+          "selectedOptions": [
+            {
+              "groupId": "og-sauce-plat",
+              "groupName": "Sauces (max 2)",
+              "optionId": "opt-p-verte",
+              "optionLabel": "Sauce verte herbes",
+              "priceDeltaXaf": 0
+            }
+          ],
+          "note": "Sans piment sur le côté gauche",
+          "allergens": [],
+          "participantName": "Hélène"
+        },
+        {
+          "id": "oi-s4",
+          "itemId": "item-bissap",
+          "name": "Bissap Gingembre Glacé",
+          "stationId": "station-bar",
+          "unitPriceXaf": 2500,
+          "optionsTotalXaf": 3500,
+          "quantity": 1,
+          "lineTotalXaf": 6000,
+          "selectedOptions": [
+            {
+              "groupId": "og-size-bissap",
+              "groupName": "Format",
+              "optionId": "opt-carafe",
+              "optionLabel": "Carafe 1 L",
+              "priceDeltaXaf": 3500
+            }
+          ],
+          "note": "",
+          "allergens": [],
+          "participantName": "Yannick"
+        }
+      ],
+      "subtotalXaf": 28000,
+      "totalXaf": 28000,
+      "createdAt": "2026-12-25T21:02:34.276Z",
+      "updatedAt": "2026-12-25T21:07:34.276Z",
+      "history": [
+        {
+          "from": null,
+          "to": "accepted",
+          "actor": "Patrick Makosso",
+          "at": "2026-12-25T21:03:34.276Z"
+        },
+        {
+          "from": "accepted",
+          "to": "in_preparation",
+          "actor": "Chef Junior Itoua",
+          "at": "2026-12-25T21:07:34.276Z"
+        }
+      ]
+    },
+    {
+      "id": "ord-seed-3",
+      "orderNumber": "CMD-0003",
+      "restaurantId": "rest-brazza",
+      "tableId": "tbl-2",
+      "tableLabel": "T2",
+      "tableSessionId": "sess-t2-live",
+      "source": "individual",
+      "guestTokenId": "seed-guest-3",
+      "idempotencyKey": "idem-seed-3",
+      "status": "pending_validation",
+      "items": [
+        {
+          "id": "oi-s5",
+          "itemId": "item-moambe",
+          "name": "Poulet Moambe Royal",
+          "stationId": "station-hot",
+          "unitPriceXaf": 8500,
+          "optionsTotalXaf": 500,
+          "quantity": 1,
+          "lineTotalXaf": 9000,
+          "selectedOptions": [
+            {
+              "groupId": "og-side-moambe",
+              "groupName": "Accompagnement",
+              "optionId": "opt-m-chik",
+              "optionLabel": "Chikwangue",
+              "priceDeltaXaf": 500
+            }
+          ],
+          "note": "",
+          "allergens": [
+            "Arachides"
+          ]
+        }
+      ],
+      "subtotalXaf": 9000,
+      "totalXaf": 9000,
+      "createdAt": "2026-12-25T21:15:34.276Z",
+      "updatedAt": "2026-12-25T21:15:34.276Z",
+      "history": [
+        {
+          "from": null,
+          "to": "pending_validation",
+          "actor": "QR invité",
+          "at": "2026-12-25T21:15:34.276Z"
+        }
+      ]
+    },
+    {
+      "id": "ord-seed-4",
+      "orderNumber": "CMD-0004",
+      "restaurantId": "rest-brazza",
+      "tableId": "tbl-4",
+      "tableLabel": "T4",
+      "tableSessionId": "sess-t4-live",
+      "source": "individual",
+      "guestTokenId": "seed-guest-4",
+      "idempotencyKey": "idem-seed-4",
+      "status": "ready",
+      "items": [
+        {
+          "id": "oi-s6",
+          "itemId": "item-brochettes",
+          "name": "Brochettes Soya & Alloco",
+          "stationId": "station-grill",
+          "unitPriceXaf": 7500,
+          "optionsTotalXaf": 1000,
+          "quantity": 1,
+          "lineTotalXaf": 8500,
+          "selectedOptions": [
+            {
+              "groupId": "og-cook-br",
+              "groupName": "Cuisson du bœuf",
+              "optionId": "opt-apoint",
+              "optionLabel": "À point",
+              "priceDeltaXaf": 0
+            },
+            {
+              "groupId": "og-extra-br",
+              "groupName": "Suppléments",
+              "optionId": "opt-extra-alloco",
+              "optionLabel": "Alloco extra",
+              "priceDeltaXaf": 1000
+            }
+          ],
+          "note": "Bien chaud",
+          "allergens": [
+            "Arachides"
+          ]
+        }
+      ],
+      "subtotalXaf": 8500,
+      "totalXaf": 8500,
+      "createdAt": "2026-12-25T21:08:34.276Z",
+      "updatedAt": "2026-12-25T21:17:34.276Z",
+      "history": [
+        {
+          "from": null,
+          "to": "accepted",
+          "actor": "Patrick Makosso",
+          "at": "2026-12-25T21:09:34.276Z"
+        },
+        {
+          "from": "accepted",
+          "to": "in_preparation",
+          "actor": "Chef Junior Itoua",
+          "at": "2026-12-25T21:12:34.276Z"
+        },
+        {
+          "from": "in_preparation",
+          "to": "ready",
+          "actor": "Chef Junior Itoua",
+          "at": "2026-12-25T21:17:34.276Z"
+        }
+      ]
+    },
+    {
+      "id": "ord-poto-1",
+      "orderNumber": "CMD-0001",
+      "restaurantId": "rest-poto",
+      "tableId": "tbl-poto-1",
+      "tableLabel": "P1",
+      "tableSessionId": "sess-poto-1",
+      "source": "individual",
+      "guestTokenId": "seed-poto-guest",
+      "idempotencyKey": "idem-poto-1",
+      "status": "accepted",
+      "items": [
+        {
+          "id": "oi-p1",
+          "itemId": "item-poto-grill",
+          "name": "Côtes de Porc Laquées Terrazza",
+          "stationId": "station-poto-1",
+          "unitPriceXaf": 9000,
+          "optionsTotalXaf": 0,
+          "quantity": 2,
+          "lineTotalXaf": 18000,
+          "selectedOptions": [],
+          "note": "",
+          "allergens": []
+        }
+      ],
+      "subtotalXaf": 18000,
+      "totalXaf": 18000,
+      "createdAt": "2026-12-25T21:10:34.276Z",
+      "updatedAt": "2026-12-25T21:10:34.276Z",
+      "history": [
+        {
+          "from": null,
+          "to": "accepted",
+          "actor": "Validation auto",
+          "at": "2026-12-25T21:10:34.276Z"
+        }
+      ]
+    }
+  ],
+  "tickets": [
+    {
+      "id": "tkt-seed-grill",
+      "restaurantId": "rest-brazza",
+      "orderId": "ord-seed-2",
+      "orderNumber": "CMD-0002",
+      "tableId": "tbl-6",
+      "tableLabel": "TR-6",
+      "tableSessionId": "sess-t6-live",
+      "stationId": "station-grill",
+      "stationName": "Grill & Braise",
+      "status": "in_preparation",
+      "priority": "rush",
+      "items": [
+        {
+          "id": "oi-s3",
+          "itemId": "item-plateau",
+          "name": "Grand Plateau du Fleuve (2–3 pers.)",
+          "stationId": "station-grill",
+          "unitPriceXaf": 22000,
+          "optionsTotalXaf": 0,
+          "quantity": 1,
+          "lineTotalXaf": 22000,
+          "selectedOptions": [
+            {
+              "groupId": "og-sauce-plat",
+              "groupName": "Sauces (max 2)",
+              "optionId": "opt-p-verte",
+              "optionLabel": "Sauce verte herbes",
+              "priceDeltaXaf": 0
+            }
+          ],
+          "note": "Sans piment sur le côté gauche",
+          "allergens": [],
+          "participantName": "Hélène"
+        }
+      ],
+      "createdAt": "2026-12-25T21:02:34.276Z",
+      "updatedAt": "2026-12-25T21:07:34.276Z"
+    },
+    {
+      "id": "tkt-seed-bar",
+      "restaurantId": "rest-brazza",
+      "orderId": "ord-seed-2",
+      "orderNumber": "CMD-0002",
+      "tableId": "tbl-6",
+      "tableLabel": "TR-6",
+      "tableSessionId": "sess-t6-live",
+      "stationId": "station-bar",
+      "stationName": "Bar & Boissons",
+      "status": "ready",
+      "priority": "normal",
+      "items": [
+        {
+          "id": "oi-s4",
+          "itemId": "item-bissap",
+          "name": "Bissap Gingembre Glacé",
+          "stationId": "station-bar",
+          "unitPriceXaf": 2500,
+          "optionsTotalXaf": 3500,
+          "quantity": 1,
+          "lineTotalXaf": 6000,
+          "selectedOptions": [
+            {
+              "groupId": "og-size-bissap",
+              "groupName": "Format",
+              "optionId": "opt-carafe",
+              "optionLabel": "Carafe 1 L",
+              "priceDeltaXaf": 3500
+            }
+          ],
+          "note": "",
+          "allergens": [],
+          "participantName": "Yannick"
+        }
+      ],
+      "createdAt": "2026-12-25T21:02:34.276Z",
+      "updatedAt": "2026-12-25T21:14:34.276Z"
+    },
+    {
+      "id": "tkt-seed-t4",
+      "restaurantId": "rest-brazza",
+      "orderId": "ord-seed-4",
+      "orderNumber": "CMD-0004",
+      "tableId": "tbl-4",
+      "tableLabel": "T4",
+      "tableSessionId": "sess-t4-live",
+      "stationId": "station-grill",
+      "stationName": "Grill & Braise",
+      "status": "ready",
+      "priority": "normal",
+      "items": [
+        {
+          "id": "oi-s6",
+          "itemId": "item-brochettes",
+          "name": "Brochettes Soya & Alloco",
+          "stationId": "station-grill",
+          "unitPriceXaf": 7500,
+          "optionsTotalXaf": 1000,
+          "quantity": 1,
+          "lineTotalXaf": 8500,
+          "selectedOptions": [
+            {
+              "groupId": "og-cook-br",
+              "groupName": "Cuisson du bœuf",
+              "optionId": "opt-apoint",
+              "optionLabel": "À point",
+              "priceDeltaXaf": 0
+            },
+            {
+              "groupId": "og-extra-br",
+              "groupName": "Suppléments",
+              "optionId": "opt-extra-alloco",
+              "optionLabel": "Alloco extra",
+              "priceDeltaXaf": 1000
+            }
+          ],
+          "note": "Bien chaud",
+          "allergens": [
+            "Arachides"
+          ]
+        }
+      ],
+      "createdAt": "2026-12-25T21:08:34.276Z",
+      "updatedAt": "2026-12-25T21:17:34.276Z"
+    }
+  ],
+  "waiterRequests": [
+    {
+      "id": "req-seed-1",
+      "restaurantId": "rest-brazza",
+      "tableId": "tbl-6",
+      "tableLabel": "TR-6",
+      "tableSessionId": "sess-t6-live",
+      "type": "water",
+      "note": "Une carafe d’eau bien fraîche",
+      "status": "new",
+      "createdAt": "2026-12-25T21:16:34.276Z",
+      "updatedAt": "2026-12-25T21:16:34.276Z"
+    }
+  ],
+  "inventoryMovements": [
+    {
+      "id": "mov-seed-1",
+      "restaurantId": "rest-brazza",
+      "targetType": "ingredient",
+      "targetId": "ing-poulet",
+      "targetName": "Poulet fermier",
+      "type": "purchase",
+      "deltaQty": 15,
+      "unit": "kg",
+      "referenceKey": "ACH-2026-041",
+      "reason": "Livraison matinale marché Total",
+      "actor": "Mireille Moukala",
+      "createdAt": "2026-12-25T15:59:34.276Z"
+    },
+    {
+      "id": "mov-seed-2",
+      "restaurantId": "rest-brazza",
+      "targetType": "ingredient",
+      "targetId": "ing-capitaine",
+      "targetName": "Filet de capitaine",
+      "type": "purchase",
+      "deltaQty": 9,
+      "unit": "kg",
+      "referenceKey": "ACH-2026-042",
+      "reason": "Arrivage pêche du fleuve Congo",
+      "actor": "Mireille Moukala",
+      "createdAt": "2026-12-25T16:29:34.276Z"
+    }
+  ],
+  "stockReservations": [],
+  "bills": [
+    {
+      "id": "bill-t1-closed",
+      "restaurantId": "rest-brazza",
+      "tableId": "tbl-1",
+      "tableLabel": "T1",
+      "tableSessionId": "sess-t1-closed",
+      "status": "settled",
+      "orderIds": [
+        "ord-seed-1"
+      ],
+      "subtotalXaf": 15000,
+      "taxXaf": 0,
+      "totalXaf": 15000,
+      "paidXaf": 15000,
+      "refundedXaf": 0,
+      "balanceXaf": 0,
+      "invoiceId": "inv-seed-1",
+      "updatedAt": "2026-12-25T19:44:34.276Z"
+    },
+    {
+      "id": "bill-t6-live",
+      "restaurantId": "rest-brazza",
+      "tableId": "tbl-6",
+      "tableLabel": "TR-6",
+      "tableSessionId": "sess-t6-live",
+      "status": "open",
+      "orderIds": [
+        "ord-seed-2"
+      ],
+      "subtotalXaf": 28000,
+      "taxXaf": 0,
+      "totalXaf": 28000,
+      "paidXaf": 10000,
+      "refundedXaf": 0,
+      "balanceXaf": 18000,
+      "updatedAt": "2026-12-25T21:07:34.276Z"
+    },
+    {
+      "id": "bill-t4-live",
+      "restaurantId": "rest-brazza",
+      "tableId": "tbl-4",
+      "tableLabel": "T4",
+      "tableSessionId": "sess-t4-live",
+      "status": "open",
+      "orderIds": [
+        "ord-seed-4"
+      ],
+      "subtotalXaf": 8500,
+      "taxXaf": 0,
+      "totalXaf": 8500,
+      "paidXaf": 0,
+      "refundedXaf": 0,
+      "balanceXaf": 8500,
+      "updatedAt": "2026-12-25T21:17:34.276Z"
+    }
+  ],
+  "payments": [
+    {
+      "id": "pay-seed-1",
+      "restaurantId": "rest-brazza",
+      "billId": "bill-t1-closed",
+      "tableSessionId": "sess-t1-closed",
+      "amountXaf": 8000,
+      "method": "cash",
+      "verificationStatus": "verified",
+      "recordedBy": "Grace Mpassi",
+      "recordedAt": "2026-12-25T19:43:34.276Z"
+    },
+    {
+      "id": "pay-seed-2",
+      "restaurantId": "rest-brazza",
+      "billId": "bill-t1-closed",
+      "tableSessionId": "sess-t1-closed",
+      "amountXaf": 7000,
+      "method": "mobile_money",
+      "operator": "MTN MoMo",
+      "reference": "MOMO-BRZ-2401",
+      "verificationStatus": "verified",
+      "recordedBy": "Grace Mpassi",
+      "recordedAt": "2026-12-25T19:44:34.276Z"
+    },
+    {
+      "id": "pay-seed-3",
+      "restaurantId": "rest-brazza",
+      "billId": "bill-t6-live",
+      "tableSessionId": "sess-t6-live",
+      "amountXaf": 10000,
+      "method": "mobile_money",
+      "operator": "Airtel Money",
+      "reference": "AIR-BRZ-8810",
+      "verificationStatus": "pending",
+      "recordedBy": "Grace Mpassi",
+      "recordedAt": "2026-12-25T21:11:34.276Z",
+      "note": "Acompte table terrasse — vérification opérateur en attente"
+    }
+  ],
+  "refunds": [],
+  "invoices": [
+    {
+      "id": "inv-seed-1",
+      "restaurantId": "rest-brazza",
+      "billId": "bill-t1-closed",
+      "tableSessionId": "sess-t1-closed",
+      "tableLabel": "T1",
+      "invoiceNumber": "BRZ-2026-00001",
+      "status": "issued",
+      "issuedAt": "2026-12-25T19:44:34.276Z",
+      "restaurantSnapshot": {
+        "name": "Le Brazza Grill",
+        "address": "Avenue Félix Éboué, Centre-ville",
+        "city": "Brazzaville",
+        "phone": "+242 06 612 45 10"
+      },
+      "lines": [
+        {
+          "id": "oi-s1",
+          "itemId": "item-capitaine",
+          "name": "Capitaine Braisé du Fleuve",
+          "stationId": "station-grill",
+          "unitPriceXaf": 9500,
+          "optionsTotalXaf": 500,
+          "quantity": 1,
+          "lineTotalXaf": 10000,
+          "selectedOptions": [
+            {
+              "groupId": "og-side-cap",
+              "groupName": "Accompagnement",
+              "optionId": "opt-cap-legumes",
+              "optionLabel": "Légumes grillés",
+              "priceDeltaXaf": 500
+            }
+          ],
+          "note": "",
+          "allergens": [
+            "Poisson"
+          ]
+        },
+        {
+          "id": "oi-s2",
+          "itemId": "item-bissap",
+          "name": "Bissap Gingembre Glacé",
+          "stationId": "station-bar",
+          "unitPriceXaf": 2500,
+          "optionsTotalXaf": 0,
+          "quantity": 2,
+          "lineTotalXaf": 5000,
+          "selectedOptions": [],
+          "note": "",
+          "allergens": []
+        }
+      ],
+      "subtotalXaf": 15000,
+      "taxRateBps": 0,
+      "taxXaf": 0,
+      "totalXaf": 15000,
+      "paidXaf": 15000,
+      "balanceXaf": 0,
+      "issuedBy": "Grace Mpassi"
+    }
+  ],
+  "cashClosings": [],
+  "auditLogs": [
+    {
+      "id": "aud-82e44565",
+      "createdAt": "2026-12-26T15:04:51.054Z",
+      "restaurantId": "rest-brazza",
+      "actor": "Mireille Moukala",
+      "actorRole": "restaurant_admin",
+      "action": "STAFF_LOGIN",
+      "entityType": "staff",
+      "entityId": "st-admin-brz",
+      "details": "Connexion de admin@brazzagrill.cg"
+    },
+    {
+      "id": "aud-seed-1",
+      "restaurantId": "rest-brazza",
+      "actor": "Mireille Moukala",
+      "actorRole": "restaurant_admin",
+      "action": "SETTINGS_UPDATED",
+      "entityType": "restaurant_settings",
+      "entityId": "rest-brazza",
+      "details": "Mode de validation configuré sur Manuel (service midi)",
+      "createdAt": "2026-12-25T17:19:34.276Z"
+    },
+    {
+      "id": "aud-seed-2",
+      "restaurantId": "rest-brazza",
+      "actor": "Grace Mpassi",
+      "actorRole": "cashier",
+      "action": "INVOICE_ISSUED",
+      "entityType": "invoice",
+      "entityId": "inv-seed-1",
+      "details": "Facture immuable BRZ-2026-00001 émise (15 000 XAF)",
+      "createdAt": "2026-12-25T19:44:34.276Z"
+    }
+  ],
+  "waiterAssignments": [
+    {
+      "id": "asg-seed-1",
+      "restaurantId": "rest-brazza",
+      "userId": "st-waiter-brz",
+      "waiterName": "Patrick Makosso",
+      "tableId": "tbl-2",
+      "tableLabel": "T2",
+      "serviceDate": "2026-12-25",
+      "serviceLabel": "Déjeuner",
+      "assignedAt": "2026-12-25T18:19:34.276Z",
+      "assignedBy": "Mireille Moukala"
+    },
+    {
+      "id": "asg-seed-2",
+      "restaurantId": "rest-brazza",
+      "userId": "st-waiter-brz",
+      "waiterName": "Patrick Makosso",
+      "tableId": "tbl-4",
+      "tableLabel": "T4",
+      "serviceDate": "2026-12-25",
+      "serviceLabel": "Déjeuner",
+      "assignedAt": "2026-12-25T18:19:34.276Z",
+      "assignedBy": "Mireille Moukala"
+    },
+    {
+      "id": "asg-seed-3",
+      "restaurantId": "rest-brazza",
+      "userId": "st-waiter-brz",
+      "waiterName": "Patrick Makosso",
+      "tableId": "tbl-6",
+      "tableLabel": "TR-6",
+      "serviceDate": "2026-12-25",
+      "serviceLabel": "Déjeuner",
+      "assignedAt": "2026-12-25T18:19:34.276Z",
+      "assignedBy": "Mireille Moukala"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "ntf-seed-1",
+      "restaurantId": "rest-brazza",
+      "tableSessionId": "sess-t2-live",
+      "category": "order",
+      "title": "Commande en attente · Table T2",
+      "message": "CMD-0003 (9 000 XAF) attend une validation manuelle avant envoi cuisine.",
+      "readBy": [],
+      "createdAt": "2026-12-25T21:15:34.276Z"
+    },
+    {
+      "id": "ntf-seed-2",
+      "restaurantId": "rest-brazza",
+      "tableSessionId": "sess-t4-live",
+      "category": "kitchen",
+      "title": "Plat prêt · Table T4",
+      "message": "Brochettes Soya & Alloco (CMD-0004) prêtes au passe Grill & Braise.",
+      "readBy": [],
+      "createdAt": "2026-12-25T21:17:34.276Z"
+    },
+    {
+      "id": "ntf-seed-3",
+      "restaurantId": "rest-brazza",
+      "tableSessionId": "sess-t6-live",
+      "category": "payment",
+      "title": "Mobile Money déclaré · Table TR-6",
+      "message": "Airtel Money AIR-BRZ-8810 (10 000 XAF) en attente de vérification manuelle.",
+      "readBy": [],
+      "createdAt": "2026-12-25T21:11:34.276Z"
+    },
+    {
+      "id": "ntf-seed-4",
+      "restaurantId": "rest-brazza",
+      "category": "stock",
+      "title": "Stock critique · Sorbet Mangue & Passion",
+      "message": "Il reste 1 portion disponible (seuil d’alerte : 3 portions).",
+      "readBy": [],
+      "createdAt": "2026-12-25T20:54:34.276Z"
+    }
+  ],
+  "guestTokens": [
+    {
+      "token": "gst_5a35ae91dee74a16b8d073a0",
+      "participantId": "ptc-99ee32e2",
+      "participantName": "Convive",
+      "restaurantId": "rest-brazza",
+      "tableId": "tbl-4",
+      "tableSessionId": "sess-t4-live",
+      "createdAt": "2026-12-25T21:19:42.276Z",
+      "expiresAt": "2026-12-26T03:19:42.276Z"
+    },
+    {
+      "token": "gst_fa88f2550fb024dbb27d0682",
+      "participantId": "ptc-4aec625a",
+      "participantName": "Convive",
+      "restaurantId": "rest-brazza",
+      "tableId": "tbl-4",
+      "tableSessionId": "sess-t4-live",
+      "createdAt": "2026-12-25T21:21:22.818Z",
+      "expiresAt": "2026-12-26T03:21:22.818Z"
+    },
+    {
+      "token": "gst_b915332059f3944c1b8336c6",
+      "participantId": "ptc-bf5ba65e",
+      "participantName": "Convive",
+      "restaurantId": "rest-brazza",
+      "tableId": "tbl-4",
+      "tableSessionId": "sess-t4-live",
+      "createdAt": "2026-12-26T15:04:06.137Z",
+      "expiresAt": "2026-12-26T21:04:06.137Z"
+    },
+    {
+      "token": "gst_af3792483873caf1e71d9f1b",
+      "participantId": "ptc-8ed04fa6",
+      "participantName": "Convive",
+      "restaurantId": "rest-brazza",
+      "tableId": "tbl-4",
+      "tableSessionId": "sess-t4-live",
+      "createdAt": "2026-12-26T15:04:24.731Z",
+      "expiresAt": "2026-12-26T21:04:24.731Z"
+    },
+    {
+      "token": "gst_86e52c947acfc28ea15f1286",
+      "participantId": "ptc-4a426d99",
+      "participantName": "Convive",
+      "restaurantId": "rest-brazza",
+      "tableId": "tbl-4",
+      "tableSessionId": "sess-t4-live",
+      "createdAt": "2026-12-26T15:04:47.921Z",
+      "expiresAt": "2026-12-26T21:04:47.921Z"
+    }
+  ],
+  "staffTokens": [
+    {
+      "token": "stf_ab4880e4281664e44d939920",
+      "staffId": "st-waiter-brz",
+      "createdAt": "2026-12-25T21:19:46.093Z",
+      "expiresAt": "2026-12-26T09:19:46.093Z"
+    },
+    {
+      "token": "stf_c290fd63e07a852c40200b4d",
+      "staffId": "st-kitchen-brz",
+      "createdAt": "2026-12-25T21:19:51.439Z",
+      "expiresAt": "2026-12-26T09:19:51.439Z"
+    },
+    {
+      "token": "stf_18e9747c13554965c1ce6f43",
+      "staffId": "st-cashier-brz",
+      "createdAt": "2026-12-25T21:19:56.169Z",
+      "expiresAt": "2026-12-26T09:19:56.169Z"
+    },
+    {
+      "token": "stf_836bbc547ceba1c551c64be8",
+      "staffId": "st-super",
+      "createdAt": "2026-12-25T21:20:01.388Z",
+      "expiresAt": "2026-12-26T09:20:01.388Z"
+    },
+    {
+      "token": "stf_feb433c78ba6c1744d519461",
+      "staffId": "st-kitchen-brz",
+      "createdAt": "2026-12-25T21:21:28.226Z",
+      "expiresAt": "2026-12-26T09:21:28.226Z"
+    },
+    {
+      "token": "stf_ac7c064a597977efe7286c08",
+      "staffId": "st-kitchen-brz",
+      "createdAt": "2026-12-26T15:04:27.346Z",
+      "expiresAt": "2026-12-27T03:04:27.346Z"
+    },
+    {
+      "token": "stf_94844df050c68122fe54fa9e",
+      "staffId": "st-cashier-brz",
+      "createdAt": "2026-12-26T15:04:29.653Z",
+      "expiresAt": "2026-12-27T03:04:29.653Z"
+    },
+    {
+      "token": "stf_3a034d2cc41fcf2344aef0b3",
+      "staffId": "st-admin-brz",
+      "createdAt": "2026-12-26T15:04:51.054Z",
+      "expiresAt": "2026-12-27T03:04:51.054Z"
+    },
+    {
+      "token": "stf_78393419a4ad9db99be28b0b",
+      "staffId": "st-kitchen-brz",
+      "createdAt": "2026-12-26T15:04:52.186Z",
+      "expiresAt": "2026-12-27T03:04:52.186Z"
+    },
+    {
+      "token": "stf_80ec9c18986e85bf77833dac",
+      "staffId": "st-cashier-brz",
+      "createdAt": "2026-12-26T15:04:54.900Z",
+      "expiresAt": "2026-12-27T03:04:54.900Z"
+    },
+    {
+      "token": "stf_bf2e60e97479fcc6773ba36d",
+      "staffId": "st-admin-brz",
+      "createdAt": "2026-12-26T15:04:56.785Z",
+      "expiresAt": "2026-12-27T03:04:56.785Z"
+    }
+  ],
+  "orderSeqByRestaurant": {
+    "rest-brazza": 4,
+    "rest-poto": 1,
+    "rest-pnr": 0
+  }
+}
